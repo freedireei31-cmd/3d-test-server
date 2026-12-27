@@ -1,6 +1,6 @@
 {
   "name": "fruit-chits-club",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Fruit Chits Club: 3D chit-passing party game with a private-hands game server",
   "main": "server.js",
   "scripts": { "start": "node server.js" },

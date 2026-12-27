@@ -237,6 +237,22 @@ function handle(ws, m) {
     case "pick": if (G && p && p.seat >= 0) pick(R, p.seat, m.i); break;
     case "won": if (G && p) claim(R, p.seat); break;
     case "next": if (G && p) next(R); break;
+    case "rtc": {
+      if (!R || !p || !R.players) break;
+      const to = rI(m.to, 0, R.size - 1, -1);
+      const target = R.players.find(q => q.seat === to);
+      if (to < 0 || !target || !target.ws || target === p) break;
+      const sig = m.signal && typeof m.signal === "object" ? m.signal : null;
+      if (!sig || !["offer", "answer", "candidate"].includes(m.kind)) break;
+      send(target.ws, { t: "rtc", from: p.seat, kind: m.kind, signal: sig });
+      break;
+    }
+    case "voice": {
+      if (!R || !p) break;
+      const muted = !!m.muted;
+      R.players.forEach(q => { if (q !== p) send(q.ws, { t: "voice", seat: p.seat, muted }); });
+      break;
+    }
     case "chat": {
       if (!G || !p) break;
       const now = Date.now(); if (now - (ws.lc || 0) < 300) break; ws.lc = now;
@@ -272,7 +288,7 @@ function drop(ws, explicit) {
 
 const STATIC = fs.existsSync(path.join(__dirname, "public")) ? path.join(__dirname, "public") : __dirname;
 const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/manifest+json", ".js": "text/javascript", ".png": "image/png", ".svg": "image/svg+xml" };
-const FILES = new Set(["index.html", "manifest.json", "sw.js", "icon-192.png", "icon-512.png"]);
+const FILES = new Set(["index.html", "manifest.json", "sw.js", "icon-192.png", "icon-512.png", "lounge-background.png"]);
 const srv = http.createServer((q, r) => {
   const u = q.url.split("?")[0].split("#")[0];
   if (u === "/healthz") { r.writeHead(200); return r.end("ok"); }
