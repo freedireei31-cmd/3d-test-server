@@ -1,27 +1,49 @@
-# Fruit Chits Club (own server)
+# Fruit Chits Club — Realistic Visual Upgrade (Test Build)
 
-This is the whole game on its own web link, outside Claude. The server keeps every
-chit and sends each player only what they may see: your own hand, and the fruit
-of a pass only to the passer and the receiver.
+This is a separate visual-upgrade build based on the supplied Fruit Chits Club source. It is intended for a test deployment. Do not replace the original live service until the new build has been tested on phones and in multiplayer.
 
-## Run on your computer
+## What changed
+
+- Reworked the interface into a dark walnut / forest-green / antique-brass visual theme.
+- Updated typography, menu panels, buttons, score panels, player labels and game HUD.
+- Rebuilt the 3D fruit chit materials: ivory face, decorative border, thicker gold-toned edges, and a deep-green patterned reverse.
+- Added a woven green felt texture and warmer lighting.
+- Added dark wood floor/table materials, a brass table rim and inlay, and extra table detailing.
+- Added dark wall panelling and warm wall sconces to give the play scene a more coherent room environment.
+- Refined the chit-flight animation with rotation, scale response and a small landing settle.
+- Added subtle fabric weave/bump detail, a softer torso silhouette, collar, zipper and pocket details to the existing stylised avatars.
+
+## What was intentionally preserved
+
+- Game rules and scoring.
+- Practice mode and bots.
+- Multiplayer rooms and the existing 4 / 6 / 8 / 10 seat choices.
+- Avatar customisation and saved settings.
+- Existing WebSocket server protocol and private-hand visibility rules.
+- Existing PWA structure and app icons.
+
+## Run locally
+
 1. Install Node.js 18 or newer.
-2. In this folder run: `npm install` then `npm start`
-3. Open http://localhost:3000
+2. In this folder run `npm install`.
+3. Run `npm start`.
+4. Open `http://localhost:3000`.
 
-## Put it online (free options: Render, Railway, Fly.io)
-Example with Render:
-1. Put this folder in a GitHub repository.
-2. On render.com choose New > Web Service and pick the repository.
-3. Build command: `npm install`   Start command: `npm start`
-4. When it finishes you get a link like https://your-name.onrender.com
-5. Send that link to friends. Create a room, share the room code, start the game.
+## Deploy a separate test service on Render
 
-Notes
-- The page and the game server run from the same link, so there is nothing else to set up.
-- Free hosting plans may sleep when idle, so the first open can take about a minute.
-- Rooms live in the server's memory. If the server restarts, open rooms end.
-- Players who lose signal can tap Rejoin on the friends screen to return to their seat.
+- Create a new GitHub repository named `Fruit-Chits-Club-3D`.
+- Upload the contents of this folder to the repository root (not an extra nested folder).
+- In Render create a new Web Service connected to that repository.
+- Build command: `npm install`
+- Start command: `npm start`
+- Keep the original Render service unchanged until this test service passes.
 
-## Install as an app
-Open your game link on a phone. On Android tap Install app (menu) or the browser menu > Install app. On iPhone tap Share > Add to Home Screen. It then opens full screen like an app, with its own icon.
+## Verification status
+
+- `server.js` passed `node --check`.
+- The inline JavaScript in `index.html` passed `node --check`.
+- Full browser rendering, Node dependency installation, server startup and multiplayer play were not verified in this environment. The `ws` dependency must install on Render or locally before the server can start.
+
+## Known limitation
+
+This is a substantial visual pass on the existing procedural Three.js scene, not a replacement with photogrammetry or externally modelled photorealistic characters. Character meshes remain the game's existing stylised 3D avatars. A later asset pass would be needed for truly realistic human models and high-detail fruit models.
