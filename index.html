@@ -210,7 +210,7 @@ function leave(){stopVoice();if(WS&&WS.readyState===1)WS.send(JSON.stringify({t:
 /* ---------- screens ---------- */
 function logo(){return '<div class="logo">Fruit Chits<small>Club</small></div>'}
 function sizeBtns(){return '<div class="sizes">'+[4,6,8,10].map(function(n){return '<button class="'+(n===size?"on":"alt")+'" data-size="'+n+'">'+n+'</button>'}).join("")+'</div>'}
-function render(){if(!S||screen!=="game")app.className="";homeShow(screen==="menu"||screen==="mode"||screen==="prac"||screen==="friends"||screen==="lobby"||screen==="rules");if(screen==="lobby"&&code&&code!==lastRoom){lastRoom=code;sv()}
+function render(){if(!S||screen!=="game")app.className="";if(screen==="lobby"&&code&&code!==lastRoom){lastRoom=code;sv()}
   if(screen==="splash"){
     app.className="sp";app.innerHTML='<div class="spl"><div class="spf">🥭🍎🍌🍊🍇</div><h1 class="spt">Fruit<br>Chits<small>Club</small></h1></div>';
   }else if(screen==="loading"){
